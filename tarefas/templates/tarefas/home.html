@@ -1,0 +1,137 @@
+{% extends 'tarefas/base.html' %}
+
+{% block title %}OrganizaPro - Organize sua vida{% endblock %}
+
+{% block content %}
+<div class="px-4 sm:px-0">
+    <!-- Hero Section -->
+    <div class="text-center py-12 lg:py-20">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Organize sua vida com 
+                <span class="text-blue-600">simplicidade</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Gerencie suas tarefas, projetos e compromissos de forma intuitiva. 
+                Aumente sua produtividade e nunca mais perca um prazo importante.
+            </p>
+            <div class="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
+                <a href="{% url 'registro' %}" 
+                   class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Começar Agora
+                </a>
+                <a href="{% url 'login' %}" 
+                   class="inline-flex items-center px-8 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Já tenho conta
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="py-16 bg-white rounded-lg shadow-sm mb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    Tudo que você precisa para se organizar
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Funcionalidades pensadas para maximizar sua produtividade e simplificar sua rotina.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tasks text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Gerenciamento de Tarefas</h3>
+                    <p class="text-gray-600">
+                        Crie, organize e acompanhe suas tarefas com facilidade. 
+                        Adicione descrições, prazos e etiquetas personalizadas.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Projetos Complexos</h3>
+                    <p class="text-gray-600">
+                        Divida projetos grandes em tarefas menores. 
+                        Acompanhe o progresso e mantenha tudo organizado.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-alt text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Calendário Integrado</h3>
+                    <p class="text-gray-600">
+                        Visualize todas suas atividades em um calendário intuitivo. 
+                        Nunca mais perca prazos importantes.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-yellow-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Dashboard Inteligente</h3>
+                    <p class="text-gray-600">
+                        Acompanhe sua produtividade com estatísticas detalhadas 
+                        e insights sobre seus hábitos de trabalho.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bell text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Lembretes Automáticos</h3>
+                    <p class="text-gray-600">
+                        Receba notificações inteligentes sobre prazos próximos 
+                        e tarefas importantes que precisam da sua atenção.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
+                    <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tags text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Etiquetas Personalizadas</h3>
+                    <p class="text-gray-600">
+                        Organize suas tarefas com etiquetas coloridas. 
+                        Filtre e encontre rapidamente o que precisa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg shadow-lg p-8 lg:p-12 text-center text-white">
+        <h2 class="text-3xl font-bold mb-4">
+            Pronto para transformar sua produtividade?
+        </h2>
+        <p class="text-xl mb-8 opacity-90">
+            Junte-se a milhares de pessoas que já organizaram suas vidas com o OrganizaPro.
+        </p>
+        <a href="{% url 'registro' %}" 
+           class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl transform hover:scale-105">
+            <i class="fas fa-user-plus mr-2"></i>
+            Criar Conta Gratuita
+        </a>
+    </div>
+</div>
+{% endblock %}
+

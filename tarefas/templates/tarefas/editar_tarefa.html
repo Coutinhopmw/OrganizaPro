@@ -1,0 +1,99 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto py-8">
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">Editar Tarefa</h1>
+    <form method="post" class="bg-white rounded-lg shadow p-6 space-y-6">
+        {% csrf_token %}
+        <div class="space-y-4">
+            <div>
+                <label for="id_titulo" class="block text-sm font-medium text-gray-700">Título</label>
+                {{ form.titulo }}
+                {% if form.titulo.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ form.titulo.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="id_descricao" class="block text-sm font-medium text-gray-700">Descrição</label>
+                {{ form.descricao }}
+                {% if form.descricao.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ form.descricao.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="id_data_inicio" class="block text-sm font-medium text-gray-700">Data de Início</label>
+                    {{ form.data_inicio }}
+                    {% if form.data_inicio.errors %}
+                        <p class="text-red-500 text-xs mt-1">{{ form.data_inicio.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="id_data_entrega" class="block text-sm font-medium text-gray-700">Data de Entrega</label>
+                    {{ form.data_entrega }}
+                    {% if form.data_entrega.errors %}
+                        <p class="text-red-500 text-xs mt-1">{{ form.data_entrega.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="id_hora_inicio" class="block text-sm font-medium text-gray-700">Horário de Início</label>
+                        {{ form.hora_inicio }}
+                        {% if form.hora_inicio.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ form.hora_inicio.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <label for="id_hora_entrega" class="block text-sm font-medium text-gray-700">Horário de Entrega</label>
+                        {{ form.hora_entrega }}
+                        {% if form.hora_entrega.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ form.hora_entrega.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            <div>
+                <label for="id_prioridade" class="block text-sm font-medium text-gray-700">Prioridade</label>
+                {{ form.prioridade }}
+                {% if form.prioridade.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ form.prioridade.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="id_projeto" class="block text-sm font-medium text-gray-700">Projeto</label>
+                {{ form.projeto }}
+                {% if form.projeto.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ form.projeto.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label for="id_etiquetas" class="block text-sm font-medium text-gray-700">Etiquetas</label>
+                {{ form.etiquetas }}
+                {% if form.etiquetas.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ form.etiquetas.errors.0 }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Checklist</label>
+                {% if tarefa.checklist_items.all %}
+                    <ul class="list-disc ml-6">
+                        {% for item in tarefa.checklist_items.all %}
+                            <li class="mb-1 flex items-center">
+                                {% if item.concluido %}
+                                    <span class="text-green-600 mr-2">&#10003;</span>
+                                {% else %}
+                                    <span class="text-gray-400 mr-2">&#9633;</span>
+                                {% endif %}
+                                {{ item.texto }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <span class="text-gray-400">Nenhum item</span>
+                {% endif %}
+            </div>
+        </div>
+        <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition">Salvar Alterações</button>
+        <a href="/tarefas/{{ tarefa.id }}/" class="w-full block mt-2 py-2 px-4 text-center bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

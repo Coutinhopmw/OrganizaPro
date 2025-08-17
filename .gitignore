@@ -1,0 +1,32 @@
+
+# Arquivos de banco de dados
+db.sqlite3
+
+# Arquivos Python compilados e cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Arquivos de ambiente
+.venv/
+*.venv
+
+# Diretórios de dependências front-end
+node_modules/
+theme/static_src/node_modules/
+theme/static_src/package-lock.json
+theme/static_src/.next/
+theme/static_src/dist/
+
+# Arquivos temporários e de sistema
+*.log
+*.tmp
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Arquivos de mídia e uploads
+media/
+uploads/

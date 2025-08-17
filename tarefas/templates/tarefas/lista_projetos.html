@@ -1,0 +1,19 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<h1>Projetos</h1>
+
+{% if projetos %}
+    <ul>
+    {% for projeto in projetos %}
+        <li>
+            <strong>{{ projeto.titulo }}</strong> - {{ projeto.descricao|default:"Sem descrição" }}<br>
+            Status: {% if projeto.concluido %}Concluído{% else %}Em andamento{% endif %}
+            <a href="/projetos/{{ projeto.id }}/">Detalhes</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Nenhum projeto encontrado.</p>
+{% endif %}
+
+{% endblock %}

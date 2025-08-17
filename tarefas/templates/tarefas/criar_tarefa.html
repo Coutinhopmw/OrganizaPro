@@ -1,0 +1,220 @@
+{% extends 'tarefas/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Nova Tarefa - OrganizaPro{% endblock %}
+
+{% block content %}
+<div class="px-4 sm:px-0">
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    <i class="fas fa-plus-circle text-blue-600 mr-3"></i>
+                    Nova Tarefa
+                </h1>
+                <p class="text-gray-600 mt-2">Crie uma nova tarefa para organizar suas atividades.</p>
+            </div>
+            <a href="{% url 'lista_tarefas' %}" 
+               class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Voltar para Lista
+            </a>
+        </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="bg-white shadow-sm rounded-lg">
+        <form method="post" class="p-6 space-y-6">
+            {% csrf_token %}
+            
+            <!-- Título -->
+            <div>
+                <label for="{{ form.titulo.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-heading text-blue-500 mr-2"></i>
+                    Título da Tarefa *
+                </label>
+                {{ form.titulo|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                {% if form.titulo.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {% for error in form.titulo.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Descrição -->
+            <div>
+                <label for="{{ form.descricao.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-align-left text-green-500 mr-2"></i>
+                    Descrição
+                </label>
+                {{ form.descricao|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 h-24 resize-vertical" }}
+                {% if form.descricao.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {% for error in form.descricao.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+                <!-- Horário de Início -->
+                <div>
+                    <label for="{{ form.hora_inicio.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-clock text-indigo-500 mr-2"></i>
+                        Horário de Início
+                    </label>
+                    {{ form.hora_inicio|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.hora_inicio.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.hora_inicio.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <!-- Horário de Entrega -->
+                <div>
+                    <label for="{{ form.hora_entrega.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-clock text-pink-500 mr-2"></i>
+                        Horário de Entrega
+                    </label>
+                    {{ form.hora_entrega|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.hora_entrega.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.hora_entrega.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Projeto -->
+                <div>
+                    <label for="{{ form.projeto.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-project-diagram text-purple-500 mr-2"></i>
+                        Projeto
+                    </label>
+                    {{ form.projeto|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.projeto.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.projeto.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Prioridade -->
+                <div>
+                    <label for="{{ form.prioridade.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                        Prioridade
+                    </label>
+                    {{ form.prioridade|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.prioridade.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.prioridade.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Data de Início -->
+                <div>
+                    <label for="{{ form.data_inicio.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-play text-green-500 mr-2"></i>
+                        Data de Início
+                    </label>
+                    {{ form.data_inicio|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.data_inicio.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.data_inicio.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Data de Entrega -->
+                <div>
+                    <label for="{{ form.data_entrega.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-flag-checkered text-red-500 mr-2"></i>
+                        Data de Entrega
+                    </label>
+                    {{ form.data_entrega|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% if form.data_entrega.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {% for error in form.data_entrega.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Etiquetas -->
+            <div>
+                <label for="{{ form.etiquetas.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-tags text-indigo-500 mr-2"></i>
+                    Etiquetas
+                </label>
+                {{ form.etiquetas|add_class:"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                <p class="mt-1 text-sm text-gray-500">
+                    Segure Ctrl (ou Cmd no Mac) para selecionar múltiplas etiquetas.
+                </p>
+                {% if form.etiquetas.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {% for error in form.etiquetas.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Botões -->
+            <div class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'lista_tarefas' %}" 
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancelar
+                </a>
+                <button type="submit" 
+                        class="inline-flex items-center px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200">
+                    <i class="fas fa-save mr-2"></i>
+                    Criar Tarefa
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Dicas -->
+    <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <i class="fas fa-lightbulb text-blue-400 text-xl"></i>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-blue-800">
+                    Dicas para criar uma boa tarefa:
+                </h3>
+                <div class="mt-2 text-sm text-blue-700">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Use títulos claros e descritivos</li>
+                        <li>Defina prazos realistas</li>
+                        <li>Adicione etiquetas para facilitar a organização</li>
+                        <li>Associe a um projeto quando aplicável</li>
+                        <li>Defina a prioridade adequada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

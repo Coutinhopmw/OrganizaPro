@@ -1,0 +1,37 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto py-8">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">Notificações</h1>
+    {% if notificacoes %}
+        <ul class="space-y-4">
+            {% for notificacao in notificacoes %}
+                <li class="bg-white rounded-lg shadow p-4 border-l-4 {% if notificacao.tipo == 'lembrete' %}border-blue-500{% elif notificacao.tipo == 'prazo' %}border-yellow-500{% elif notificacao.tipo == 'vencido' %}border-red-500{% elif notificacao.tipo == 'projeto' %}border-purple-500{% else %}border-gray-300{% endif %}">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-semibold text-lg text-gray-700">{{ notificacao.titulo }}</span>
+                            <span class="ml-2 px-2 py-1 rounded text-xs font-bold {% if notificacao.tipo == 'lembrete' %}bg-blue-100 text-blue-700{% elif notificacao.tipo == 'prazo' %}bg-yellow-100 text-yellow-700{% elif notificacao.tipo == 'vencido' %}bg-red-100 text-red-700{% elif notificacao.tipo == 'projeto' %}bg-purple-100 text-purple-700{% else %}bg-gray-100 text-gray-700{% endif %}">{{ notificacao.get_tipo_display }}</span>
+                        </div>
+                        {% if notificacao.lida %}
+                            <span class="text-green-600 text-xs font-semibold">Lida</span>
+                        {% else %}
+                            <span class="text-gray-400 text-xs font-semibold">Não lida</span>
+                        {% endif %}
+                    </div>
+                    <p class="mt-2 text-gray-600">{{ notificacao.mensagem }}</p>
+                    <div class="mt-2 text-xs text-gray-400">{{ notificacao.criado_em|date:'d/m/Y H:i' }}</div>
+                    {% if notificacao.tarefa %}
+                        <a href="/tarefas/{{ notificacao.tarefa.id }}/" class="mt-2 inline-block text-blue-600 hover:underline text-sm">Ver tarefa relacionada</a>
+                    {% endif %}
+                    {% if notificacao.projeto %}
+                        <a href="/projetos/{{ notificacao.projeto.id }}/" class="mt-2 inline-block text-purple-600 hover:underline text-sm">Ver projeto relacionado</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="bg-white rounded-lg shadow p-6 text-center text-gray-500">
+            Nenhuma notificação encontrada.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

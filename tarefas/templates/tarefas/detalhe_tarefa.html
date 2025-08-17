@@ -1,0 +1,85 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto py-8">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">Detalhe da Tarefa</h1>
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="mb-4">
+            <span class="text-xl font-semibold text-gray-700">{{ tarefa.titulo }}</span>
+            {% if tarefa.concluida %}
+                <span class="ml-2 px-2 py-1 rounded text-xs font-bold bg-green-100 text-green-700">Concluída</span>
+            {% else %}
+                <span class="ml-2 px-2 py-1 rounded text-xs font-bold bg-yellow-100 text-yellow-700">Pendente</span>
+            {% endif %}
+        </div>
+        <p class="mb-2 text-gray-600">{{ tarefa.descricao|default:"Sem descrição" }}</p>
+        <div class="mb-2 text-sm text-gray-500">
+            <strong>Prioridade:</strong> {{ tarefa.get_prioridade_display }}<br>
+            <strong>Projeto:</strong> {% if tarefa.projeto %}<a href="/projetos/{{ tarefa.projeto.id }}/" class="text-blue-600 hover:underline">{{ tarefa.projeto.titulo }}</a>{% else %}Nenhum{% endif %}<br>
+            <strong>Data de início:</strong> {{ tarefa.data_inicio|date:'d/m/Y'|default:"-" }}<br>
+            <strong>Data de entrega:</strong> {{ tarefa.data_entrega|date:'d/m/Y'|default:"-" }}<br>
+                <strong>Horário de início:</strong> {{ tarefa.hora_inicio|default:"-" }}<br>
+                <strong>Horário de entrega:</strong> {{ tarefa.hora_entrega|default:"-" }}<br>
+            <strong>Data de conclusão:</strong> {{ tarefa.data_conclusao|date:'d/m/Y H:i'|default:"-" }}
+        </div>
+        <div class="mb-2">
+            <strong>Etiquetas:</strong>
+            {% if tarefa.etiquetas.all %}
+                {% for etiqueta in tarefa.etiquetas.all %}
+                    <span class="inline-block px-2 py-1 rounded text-xs font-semibold mr-1" style="background-color: {{ etiqueta.cor }}; color: #fff;">{{ etiqueta.nome }}</span>
+                {% endfor %}
+            {% else %}
+                <span class="text-gray-400">Nenhuma</span>
+            {% endif %}
+        </div>
+        <div class="mb-2">
+            <strong>Checklist:</strong>
+            {% if tarefa.checklist_items.all %}
+                <ul class="list-disc ml-6">
+                    {% for item in tarefa.checklist_items.all %}
+                        <li class="mb-1 flex items-center">
+                            {% if item.concluido %}
+                                <span class="text-green-600 mr-2">&#10003;</span>
+                            {% else %}
+                                <span class="text-gray-400 mr-2">&#9633;</span>
+                            {% endif %}
+                            {{ item.texto }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <span class="text-gray-400">Nenhum item</span>
+            {% endif %}
+        </div>
+        <div class="mt-6 flex gap-2">
+            <button id="toggle-concluida" class="py-2 px-4 rounded font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+                style="background-color: {% if tarefa.concluida %}#f59e0b{% else %}#10b981{% endif %}; color: #fff;">
+                {% if tarefa.concluida %}Desmarcar conclusão{% else %}Marcar como concluída{% endif %}
+            </button>
+            <a href="/tarefas/{{ tarefa.id }}/editar/" class="py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Editar</a>
+            <a href="/tarefas/{{ tarefa.id }}/excluir/" class="py-2 px-4 bg-red-600 text-white rounded hover:bg-red-700 transition">Excluir</a>
+            <a href="/tarefas/" class="py-2 px-4 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">Voltar</a>
+        </div>
+        <script>
+        document.getElementById('toggle-concluida').addEventListener('click', function(e) {
+            e.preventDefault();
+            fetch('/tarefas/{{ tarefa.id }}/toggle/', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                },
+                body: '{}'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Erro ao atualizar status da tarefa.');
+                }
+            });
+        });
+        </script>
+    </div>
+</div>
+{% endblock %}
